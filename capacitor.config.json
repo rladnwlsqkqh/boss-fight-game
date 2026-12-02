@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.rladnwlsqkqh.vex9",
+  "appName": "VEX-9",
+  "webDir": "docs",
+  "backgroundColor": "#000000",
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>VEX-9 보스전</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+  #wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+  canvas{display:block;image-rendering:pixelated;background:#000;max-width:100%}
+  #pad{display:none;width:100%;max-width:640px;justify-content:space-between;align-items:center;padding:10px 16px;box-sizing:border-box}
+  .dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}
+  .btn{border:2px solid #fff;border-radius:10px;background:#111;color:#fff;font:bold 18px monospace;
+    display:flex;align-items:center;justify-content:center}
+  .btn:active{background:#444}
+  .ab{display:flex;gap:14px}
+  .ab .btn{width:76px;height:76px;border-radius:50%}
+  .ab .ok{border-color:#ffd800;color:#ffd800}
+  @media (pointer:coarse){#pad{display:flex}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="640" height="480"></canvas>
+  <div id="pad">
+    <div class="dpad">
+      <span></span><div class="btn" data-k="up">▲</div><span></span>
+      <div class="btn" data-k="left">◀</div><span></span><div class="btn" data-k="right">▶</div>
+      <span></span><div class="btn" data-k="down">▼</div><span></span>
+    </div>
+    <div class="ab">
+      <div class="btn" data-k="back">X</div>
+      <div class="btn ok" data-k="ok">Z</div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

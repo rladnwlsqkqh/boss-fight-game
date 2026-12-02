@@ -1,0 +1,22 @@
+{
+  "name": "boss-fight-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VEX-9: 턴제 + 탄막 회피 보스전 (HTML5 Canvas, Capacitor 앱 빌드)",
+  "scripts": {
+    "start": "npx http-server docs -p 8080 -c-1",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "android": "npx cap sync android && npx cap open android",
+    "ios": "npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
