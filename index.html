@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>VEX-9 보스전</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;
@@ -22,9 +23,16 @@
   .ab .btn{width:76px;height:76px;border-radius:50%}
   .ab .ok{border-color:#ffd800;color:#ffd800}
   @media (pointer:coarse){#pad{display:flex}}
+  #installBtn{position:fixed;top:12px;right:12px;z-index:5;padding:8px 14px;border:2px solid #ffd800;border-radius:8px;
+    background:#000;color:#ffd800;font:bold 15px monospace;cursor:pointer}
+  #installBtn:hover{background:#ffd800;color:#000}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;
+    border-radius:8px;font:14px monospace;opacity:0;transition:opacity .3s;pointer-events:none}
 </style>
 </head>
 <body>
+<button id="installBtn" hidden>앱 설치</button>
+<div id="toast"></div>
 <div id="wrap">
   <canvas id="game" width="640" height="480"></canvas>
   <div id="pad">
@@ -44,6 +52,16 @@
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
+  const installBtn = document.getElementById('installBtn');
+  const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.style.opacity = 1; setTimeout(() => t.style.opacity = 0, 3500); };
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+  installBtn.onclick = async () => {
+    if (!installEvt) return;
+    installEvt.prompt(); await installEvt.userChoice;
+    installEvt = null; installBtn.hidden = true;
+  };
+  addEventListener('appinstalled', () => { installBtn.hidden = true; toast('설치 완료! 런처에서 VEX-9를 찾아보세요'); });
 </script>
 </body>
 </html>
